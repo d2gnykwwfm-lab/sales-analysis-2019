@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Analysis 2019 – Kuanysh Fatima</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1f2430;--mute:#6b7280;--line:#e5e7eb;--a:#2563eb;--hi:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px}
+h1{margin:0;font-size:24px}.sub{color:var(--mute);margin:4px 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--mute)}.kpi .v{font-size:24px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.q{font-size:12px;font-weight:600;color:var(--a);text-transform:uppercase;letter-spacing:.04em}
+.card h2{font-size:16px;margin:2px 0 4px}.ans{margin:0 0 10px;color:#374151}.ans b{color:var(--ink)}
+svg{display:block;width:100%;height:auto}svg text{font-size:11px;fill:#4b5563}
+.full{grid-column:1/-1}.steps{margin:6px 0 0;padding-left:20px}.steps li{margin:3px 0}
+footer{color:var(--mute);font-size:12px;margin-top:16px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>Sales Analysis 2019 – Electronics Store</h1>
+<div class="sub">Data: Keith Galli, Pandas-Data-Science-Tasks (GitHub), 12 monthly CSV files · Method: Henrik Massow, “Solving real world data science tasks with Power BI” · Kuanysh Fatima</div>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<div class="card"><div class="q">Question 1</div><h2>What was the best month for sales? How much was earned?</h2><p class="ans" id="a1"></p><div id="c1"></div></div>
+<div class="card"><div class="q">Question 2</div><h2>What city had the highest number of sales?</h2><p class="ans" id="a2"></p><div id="c2"></div></div>
+<div class="card"><div class="q">Question 3</div><h2>What time should we display ads?</h2><p class="ans" id="a3"></p><div id="c3"></div></div>
+<div class="card"><div class="q">Question 4</div><h2>What products are most often sold together?</h2><p class="ans" id="a4"></p><div id="c4"></div></div>
+<div class="card full"><h2>Data preparation (Power Query steps)</h2><ol class="steps" id="steps"></ol></div>
+</div>
+<footer>Sales = Quantity Ordered × Price Each, USD. Product pairs: distinct pairs of different products within one Order ID.</footer>
+</div>
+<script>
+const D={"kpi": {"rows": 185950, "orders": 178437, "sales": 34492035.97, "units": 209079, "raw": 186850, "blank": 545, "hdr": 355}, "month": [1822256.73, 2202022.42, 2807100.38, 3390670.24, 3152606.75, 2577802.26, 2647775.76, 2244467.88, 2097560.13, 3736726.88, 3199603.2, 4613443.34], "city": [["San Francisco", 8262203.91], ["Los Angeles", 5452570.8], ["New York City", 4664317.43], ["Boston", 3661642.01], ["Atlanta", 2795498.58], ["Dallas", 2767975.4], ["Seattle", 2747755.48], ["Portland", 2320490.61], ["Austin", 1819581.75]], "hour": [3910, 2350, 1243, 831, 854, 1321, 2482, 4011, 6256, 8748, 10944, 12411, 12587, 12129, 10984, 10175, 10384, 10899, 12280, 12905, 12228, 10921, 8822, 6275], "pairs": [["Lightning Charging Cable + iPhone", 1011], ["Google Phone + USB-C Charging Cable", 997], ["Wired Headphones + iPhone", 462], ["Google Phone + Wired Headphones", 422], ["Apple Airpods Headphones + iPhone", 373], ["USB-C Charging Cable + Vareebadd Phone", 368], ["Bose SoundSport Headphones + Google Phone", 228], ["USB-C Charging Cable + Wired Headphones", 203], ["Vareebadd Phone + Wired Headphones", 149], ["Lightning Charging Cable + Wired Headphones", 129]], "prod": [["AAA Batteries (4-pack)", 31017, 2.99, 92740.83], ["AA Batteries (4-pack)", 27635, 3.84, 106118.4], ["USB-C Charging Cable", 23975, 11.95, 286501.25], ["Lightning Charging Cable", 23217, 14.95, 347094.15], ["Wired Headphones", 20557, 11.99, 246478.43], ["Apple Airpods Headphones", 15661, 150.0, 2349150.0], ["Bose SoundSport Headphones", 13457, 99.99, 1345565.43], ["27in FHD Monitor", 7550, 149.99, 1132424.5], ["iPhone", 6849, 700.0, 4794300.0], ["27in 4K Gaming Monitor", 6244, 389.99, 2435097.56], ["34in Ultrawide Monitor", 6199, 379.99, 2355558.01], ["Google Phone", 5532, 600.0, 3319200.0], ["Flatscreen TV", 4819, 300.0, 1445700.0], ["Macbook Pro Laptop", 4728, 1700.0, 8037600.0], ["ThinkPad Laptop", 4130, 999.99, 4129958.7], ["20in Monitor", 4129, 109.99, 454148.71], ["Vareebadd Phone", 2068, 400.0, 827200.0], ["LG Washing Machine", 666, 600.0, 399600.0], ["LG Dryer", 646, 600.0, 387600.0]]};
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const k=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?1:2)+'M':n>=1e3?(n/1e3).toFixed(n>=1e5?0:1)+'K':String(n);
+function nice(mx){const p=Math.pow(10,Math.floor(Math.log10(mx||1)));for(const s of [1,2,2.5,5,10]){if(s*p*5>=mx)return s*p}return 10*p}
+function axes(s,W,L,R,top,st,y){for(let v=0;v<=top;v+=st)s.push(`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f3"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${k(v)}</text>`)}
+function cols(el,vals,labels,hiIdx,tip){const W=560,H=250,L=44,R=6,T=12,B=26,mx=Math.max(...vals),st=nice(mx),top=Math.ceil(mx/st)*st,bw=(W-L-R)/vals.length,y=v=>T+(H-T-B)*(1-v/top),s=[`<svg viewBox="0 0 ${W} ${H}">`];axes(s,W,L,R,top,st,y);
+vals.forEach((v,i)=>s.push(`<rect x="${L+i*bw+bw*.15}" y="${y(v)}" width="${bw*.7}" height="${y(0)-y(v)}" rx="2" fill="${hiIdx.includes(i)?'var(--hi)':'var(--a)'}"><title>${labels[i]}: ${tip(v)}</title></rect><text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${labels[i]}</text>`));document.getElementById(el).innerHTML=s.join('')+'</svg>'}
+function hbars(el,rows,hiN,lw,tip){const rh=26,W=560,R=56,H=rows.length*rh+4,mx=Math.max(...rows.map(r=>r[1])),s=[`<svg viewBox="0 0 ${W} ${H}">`];
+rows.forEach((r,i)=>{const w=(W-lw-R)*r[1]/mx;s.push(`<text x="${lw-8}" y="${i*rh+17}" text-anchor="end">${r[0]}</text><rect x="${lw}" y="${i*rh+5}" width="${w}" height="${rh-10}" rx="2" fill="${i<hiN?'var(--hi)':'var(--a)'}"><title>${r[0]}: ${tip(r[1])}</title></rect><text x="${lw+w+6}" y="${i*rh+17}">${tip(r[1])}</text>`)});document.getElementById(el).innerHTML=s.join('')+'</svg>'}
+function line(el,vals){const W=560,H=250,L=44,R=10,T=12,B=26,mx=Math.max(...vals),st=nice(mx),top=Math.ceil(mx/st)*st,x=i=>L+i*(W-L-R)/23,y=v=>T+(H-T-B)*(1-v/top),s=[`<svg viewBox="0 0 ${W} ${H}">`];axes(s,W,L,R,top,st,y);
+[[10.5,12.5],[17.5,19.5]].forEach(([a,b])=>s.push(`<rect x="${x(a)}" y="${T}" width="${x(b)-x(a)}" height="${H-T-B}" fill="#fef3c7"/>`));
+s.push(`<polyline fill="none" stroke="var(--a)" stroke-width="2.4" points="${vals.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`);
+vals.forEach((v,i)=>{s.push(`<circle cx="${x(i)}" cy="${y(v)}" r="2.8" fill="var(--a)"><title>${i}:00 – ${fmt(v)} orders</title></circle>`);if(i%2==0)s.push(`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${i}</text>`)});document.getElementById(el).innerHTML=s.join('')+'</svg>'}
+const K=D.kpi;document.getElementById('kpis').innerHTML=[['Total Sales, USD',fmt(K.sales/1e6,2)+'M'],['Order lines',fmt(K.rows)],['Orders (unique Order ID)',fmt(K.orders)],['Units sold',fmt(K.units)]].map(([l,v])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],bm=D.month.indexOf(Math.max(...D.month));
+document.getElementById('a1').innerHTML=`<b>${['January','February','March','April','May','June','July','August','September','October','November','December'][bm]}</b> is the best month: <b>$${fmt(D.month[bm],2)}</b>. October ($${fmt(D.month[9]/1e6,2)}M) and April ($${fmt(D.month[3]/1e6,2)}M) follow; January is the weakest month.`;
+cols('c1',D.month,MN,[bm],v=>'$'+fmt(v,2));
+const C=D.city;document.getElementById('a2').innerHTML=`<b>${C[0][0]}</b> with <b>$${fmt(C[0][1],2)}</b> in sales, ahead of ${C[1][0]} ($${fmt(C[1][1]/1e6,2)}M) and ${C[2][0]} ($${fmt(C[2][1]/1e6,2)}M).`;
+hbars('c2',C,1,110,v=>'$'+k(v));
+const H=D.hour;document.getElementById('a3').innerHTML=`Orders peak at <b>11:00–12:00</b> (${fmt(H[11])} and ${fmt(H[12])} orders) and <b>18:00–19:00</b> (${fmt(H[18])} and ${fmt(H[19])}). Ads shortly before these hours (about 11:00 and 18:00) reach the most buyers. Note: this is aggregated over the whole year, so it shows when people buy, not proof that ads work.`;
+line('c3',H);
+const P=D.pairs;document.getElementById('a4').innerHTML=`<b>${P[0][0]}</b> (${fmt(P[0][1])} orders) and <b>${P[1][0]}</b> (${fmt(P[1][1])}): customers buy a phone together with its charging cable. These are good candidates for bundles.`;
+hbars('c4',P,2,270,v=>fmt(v));
+document.getElementById('steps').innerHTML=[`Get Data → Folder → Combine: ${fmt(K.raw)} rows from 12 CSV files.`,`Removed the Source.Name column and promoted the first row to headers.`,`Removed ${fmt(K.blank)} blank rows and ${fmt(K.hdr)} repeated header rows (they caused type-conversion errors).`,`Set data types: Order ID, Product, Purchase Address – Text; Quantity Ordered – Whole Number; Price Each – Decimal; Order Date – Date/Time (locale en-US).`,`Added custom column Sales = [Quantity Ordered] * [Price Each]. Result: ${fmt(K.rows)} clean rows.`,`Added City with Column From Examples (text between the commas in Purchase Address) and Hour with Add Column → Time → Hour.`,`For product pairs: duplicated the query, kept duplicate Order IDs, grouped by Order ID and listed all pairs of different products in each order (custom function “combinations”), then counted the pairs.`].map(t=>`<li>${t}</li>`).join('');
+</script></body></html>
